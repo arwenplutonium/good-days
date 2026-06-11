@@ -2,69 +2,142 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Login - Good Days Health</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Login - Good Daysh</title>
+<style>
+    :root {
+        --primary: #2c7a7b;
+        --primary-hover: #234e52;
+        --bg-color: #f7fafc;
+        --text-main: #2d3748;
+        --card-bg: #ffffff;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color); color: var(--text-main);
+        margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;
+    }
+    header {
+        background-color: var(--card-bg); padding: 1rem 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        display: flex; justify-content: space-between; align-items: center;
+    }
+    header a { color: var(--text-main); text-decoration: none; font-weight: 500; }
+    header a:hover { color: var(--primary); text-decoration: underline; }
+    
+    main {
+        flex: 1; max-width: 550px; margin: 3rem auto; padding: 0 1rem; width: 100%; box-sizing: border-box;
+    }
+    .card {
+        background: var(--card-bg); padding: 2rem; border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 2rem;
+    }
+    h2 { color: var(--primary); margin-top: 0; border-bottom: 1px solid #edf2f7; padding-bottom: 0.5rem; }
+    
+    fieldset { border: none; padding: 0; margin: 0; }
+    label { display: block; font-weight: 500; margin-bottom: 0.4rem; font-size: 0.95rem; }
+    
+    input[type="text"], input[type="email"], input[type="password"], select {
+        width: 100%; padding: 0.8rem; margin-bottom: 1.2rem;
+        border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; font-size: 1rem;
+        background-color: white; font-family: inherit; color: var(--text-main);
+    }
+    input[type="text"]:focus, input[type="password"]:focus, select:focus {
+        outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(44,122,123,0.2);
+    }
+
+    /* Styling for the new radio buttons */
+    .radio-group {
+        display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 1.5rem;
+    }
+    .radio-group label {
+        display: flex; align-items: center; font-weight: 400; margin-bottom: 0; cursor: pointer;
+    }
+    .radio-group input[type="radio"] {
+        margin: 0 6px 0 0; cursor: pointer;
+    }
+
+    .checkbox-group { display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .checkbox-group input { margin: 0; }
+    .checkbox-group a { color: var(--primary); }
+    
+    input[type="submit"] {
+        background: var(--primary); color: white; border: none; width: 100%;
+        padding: 0.8rem; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem;
+        transition: background 0.3s;
+    }
+    input[type="submit"]:hover { background: var(--primary-hover); }
+</style>
 </head>
 <body>
 
-    <h1>Good Days Health Portal</h1>
-    <hr>
+    <header style="display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center;">
+            <img src="logo.png" alt="Good Days Health Logo" style="height: 45px; width: auto; margin-right: 12px; border-radius: 8px;">
+            <h1 style="margin: 0; color: #2c7a7b; font-size: 1.6rem;">Good Days</h1>
+        </div>
+        <nav>
+            <a href="index.html">&larr; Back to Home</a>
+        </nav>
+    </header>
 
-    <h2>Existing Patients</h2>
-    <form action="intakes.html" method="GET">
-        <fieldset>
-            <legend>Sign In</legend>
-            <p>
-                <label for="login-username">Username:</label><br>
-                <input type="text" id="login-username" name="username" required>
-            </p>
-            <p>
-                <label for="login-password">Password:</label><br>
-                <input type="password" id="login-password" name="password" required>
-            </p>
-            <p>
-                <input type="submit" value="Login">
-            </p>
-        </fieldset>
-    </form>
+    <main>
+        <div class="card">
+            <h2>Existing Clients</h2>
+            <form action="dashboard.html" method="GET">
+                <fieldset>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                    
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                    
+                    <input type="submit" value="Log In to Dashboard">
+                </fieldset>
+            </form>
+        </div>
 
-    <br>
+        <div class="card">
+            <h2>New Clients</h2>
+            <form action="dashboard.html" method="GET">
+                <fieldset>
+                    <label for="reg-name">Full Name:</label>
+                    <input type="text" id="reg-name" name="full_name" required>
+                    
+                    <label for="reg-email">Email Address:</label>
+                    <input type="email" id="reg-email" name="email" required>
+                    
+                    <label for="reg-password">Create Password:</label>
+                    <input type="password" id="reg-password" name="new_password" required>
 
-    <h2>New Patients</h2>
-    <form action="intakes.html" method="GET">
-        <fieldset>
-            <legend>Register an Account</legend>
-            <p>
-                <label for="reg-username">Choose a Username:</label><br>
-                <input type="text" id="reg-username" name="new_username" required>
-            </p>
-            <p>
-                <label for="reg-password">Create a Password:</label><br>
-                <input type="password" id="reg-password" name="new_password" required>
-            </p>
-            <p>
-                <label for="dob">Date of Birth:</label><br>
-                <input type="date" id="dob" name="dob" required>
-            </p>
-            <p>
-                <label>Gender:</label><br>
-                <input type="radio" id="male" name="gender" value="male" required>
-                <label for="male">Male</label><br>
-                
-                <input type="radio" id="female" name="gender" value="female" required>
-                <label for="female">Female</label><br>
-                
-                <input type="radio" id="other" name="gender" value="other" required>
-                <label for="other">Other</label>
-            </p>
-            <p>
-                <input type="checkbox" id="terms" required>
-                <label for="terms">I agree to the <a href="terms.html" target="_blank">Terms and Conditions</a></label>
-            </p>
-            <p>
-                <input type="submit" value="Create Account">
-            </p>
-        </fieldset>
-    </form>
+                    <label for="primary-focus">Primary Focus Area:</label>
+                    <select id="primary-focus" name="primary_focus" required>
+                        <option value="" disabled selected>Please select an option...</option>
+                        <option value="anxiety">Anxiety & Stress Management</option>
+                        <option value="depression">Depression & Low Mood</option>
+                        <option value="relationships">Relationship & Family Dynamics</option>
+                        <option value="trauma">Trauma & PTSD</option>
+                        <option value="growth">General Personal Growth</option>
+                        <option value="other">Other / Prefer not to specify</option>
+                    </select>
+
+                    <label>Gender Identification:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="female" required> Female</label>
+                        <label><input type="radio" name="gender" value="male" required> Male</label>
+                        <label><input type="radio" name="gender" value="nonbinary" required> Non-binary</label>
+                        <label><input type="radio" name="gender" value="prefer_not" required> Prefer not to say</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="terms.html" target="_blank">Terms and Conditions</a></label>
+                    </div>
+                    
+                    <input type="submit" value="Register Account">
+                </fieldset>
+            </form>
+        </div>
+    </main>
 
 </body>
 </html>

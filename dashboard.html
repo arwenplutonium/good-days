@@ -2,87 +2,136 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Dashboard - Good Days Health</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard - Good Days</title>
+<style>
+    :root {
+        --primary: #2c7a7b;
+        --bg-color: #f7fafc;
+        --text-main: #2d3748;
+        --text-light: #4a5568;
+        --card-bg: #ffffff;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color); color: var(--text-main);
+        margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;
+    }
+    /* Updated Header styling to match the logo requirements */
+    header {
+        background-color: var(--card-bg); padding: 1rem 2rem; 
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    header a { color: var(--text-main); text-decoration: none; font-weight: 500; }
+    header a:hover { color: var(--primary); text-decoration: underline; }
+    
+    main {
+        flex: 1; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; width: 100%; box-sizing: border-box;
+    }
+    .card {
+        background: var(--card-bg); padding: 2rem; border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 2rem; overflow-x: auto;
+    }
+    h2, h3 { color: var(--primary); margin-top: 0; }
+    h3 { border-bottom: 2px solid #edf2f7; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+    
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #edf2f7; font-size: 0.95rem; }
+    th { background-color: #f7fafc; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; }
+    tr:hover { background-color: #fcfefe; }
+    
+    .status { padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.85rem; }
+    .status.confirmed { background-color: #c6f6d5; color: #22543d; }
+    .status.pending { background-color: #feebc8; color: #7b341e; }
+    .mood-score { font-weight: bold; color: var(--primary); }
+</style>
 </head>
-<body background="health-bg.png">
+<body>
 
-    <header>
-        <h1>Good Days Health Portal</h1>
-        <p><a href="login.html">Sign Out</a></p>
+    <header style="display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center;">
+            <img src="logo.png" alt="Clear Mind Health Logo" style="height: 45px; width: auto; margin-right: 12px; border-radius: 8px;">
+            <h1 style="margin: 0; color: #2c7a7b; font-size: 1.6rem;">Good Days</h1>
+        </div>
+        <nav>
+            <a href="index.html">&larr; Sign Out</a>
+        </nav>
     </header>
 
-    <hr>
-
     <main>
-        <h2>Welcome to your Dashboard</h2>
-        <p>Your intake forms have been successfully processed. Below you can manage your upcoming appointments and review your recent medical records.</p>
+        <div class="card" style="border-left: 5px solid var(--primary);">
+            <h2>Welcome Back!</h2>
+            <p style="color: var(--text-light); margin: 0;">Here is an overview of your upcoming therapy sessions and recent mood check-ins. Taking it one day at a time.</p>
+        </div>
 
-        <h3>Upcoming Appointments</h3>
-        <table border="1" cellpadding="8" cellspacing="0">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Provider</th>
-                    <th>Department</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Oct 24, 2025</td>
-                    <td>10:00 AM</td>
-                    <td>Dr. Sarah Jenkins</td>
-                    <td>General Practice</td>
-                    <td>Confirmed</td>
-                </tr>
-                <tr>
-                    <td>Nov 12, 2025</td>
-                    <td>02:30 PM</td>
-                    <td>Dr. Alan Grant</td>
-                    <td>Cardiology</td>
-                    <td>Pending</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="card">
+            <h3>Upcoming Therapy Sessions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Therapist</th>
+                        <th>Session Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Monday, Nov 4</td>
+                        <td>2:00 PM</td>
+                        <td>Dr. Emily Chen</td>
+                        <td>Cognitive Behavioral Therapy</td>
+                        <td><span class="status confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Thursday, Nov 14</td>
+                        <td>10:30 AM</td>
+                        <td>Dr. Marcus Johnson</td>
+                        <td>Anxiety Management</td>
+                        <td><span class="status pending">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-        <br><br>
-
-        <h3>Recent Lab Results</h3>
-        <table border="1" cellpadding="8" cellspacing="0">
-            <thead>
-                <tr>
-                    <th>Date of Test</th>
-                    <th>Test Name</th>
-                    <th>Result</th>
-                    <th>Reference Range</th>
-                    <th>Notes</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Sep 10, 2025</td>
-                    <td>Complete Blood Count (CBC)</td>
-                    <td>Normal</td>
-                    <td>Standard</td>
-                    <td>Reviewed by Dr. Jenkins</td>
-                </tr>
-                <tr>
-                    <td>Sep 10, 2025</td>
-                    <td>Lipid Panel</td>
-                    <td>Elevated</td>
-                    <td>&lt; 150 mg/dL</td>
-                    <td>Dietary changes recommended</td>
-                </tr>
-                <tr>
-                    <td>Aug 05, 2025</td>
-                    <td>Vitamin D, 25-Hydroxy</td>
-                    <td>Normal</td>
-                    <td>30 - 100 ng/mL</td>
-                    <td>Continue current supplement</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="card">
+            <h3>Recent Mood Logs</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date Logged</th>
+                        <th>General Mood</th>
+                        <th>Anxiety Level</th>
+                        <th>Sleep Quality</th>
+                        <th>Personal Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Oct 28, 2026</td>
+                        <td>Calm</td>
+                        <td class="mood-score">3 / 10</td>
+                        <td>Good (7 hours)</td>
+                        <td>Practiced mindfulness in the morning.</td>
+                    </tr>
+                    <tr>
+                        <td>Oct 27, 2026</td>
+                        <td>Anxious</td>
+                        <td class="mood-score" style="color: #c53030;">8 / 10</td>
+                        <td>Poor (4 hours)</td>
+                        <td>Stressed about upcoming work deadline.</td>
+                    </tr>
+                    <tr>
+                        <td>Oct 26, 2026</td>
+                        <td>Content</td>
+                        <td class="mood-score">4 / 10</td>
+                        <td>Fair (6 hours)</td>
+                        <td>Spent time outside, feeling okay.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </main>
 
 </body>
